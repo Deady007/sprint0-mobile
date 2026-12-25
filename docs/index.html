@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Sprint0 Mobile — MCP Data Visualizer & PWA</title>
-  <meta name="description" content="Mobile-first MCP data visualizer and PWA for app.sprint0.dev. Built with zero-dependency Node.js, OAuth 2.0 PKCE, and an offline-capable mobile UI.">
+  <title>Sprint0 Mobile — MCP Data Visualizer &amp; PWA</title>
+  <meta name="description" content="Mobile-first MCP data visualizer and PWA for app.sprint0.dev. Full-screen feature tour, MCP workflow architecture, and Fiscal Ox attribution.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -16,88 +16,187 @@
     <div class="wrap topbar-row">
       <a class="brand" href="#top">SPRINT0_MOBILE</a>
       <nav class="nav" aria-label="Primary">
-        <a href="#screens">SCREENSHOTS</a>
-        <a href="#features">FEATURES</a>
-        <a href="#credits">CREDITS</a>
+        <a href="#focus">01.FOCUS</a>
+        <a href="#dashboard">02.DASHBOARD</a>
+        <a href="#board">03.BOARD</a>
+        <a href="#stories">04.STORIES</a>
+        <a href="#workflow">05.WORKFLOW</a>
+        <a href="#credits">06.CREDITS</a>
         <a href="https://github.com/Deady007/sprint0-mobile" target="_blank" rel="noopener noreferrer">GITHUB</a>
-        <a href="https://deady007.github.io/">PORTFOLIO</a>
       </nav>
     </div>
   </header>
 
   <main id="top" class="wrap">
-    <section class="hero">
-      <p class="eyebrow">MOBILE MCP DATA VISUALIZER &bull; PWA FOR APP.SPRINT0.DEV</p>
-      <h1>Sprint0 in your pocket, powered by MCP.</h1>
-      <p class="lead">
-        A fast, zero-dependency mobile UI for checking story reviews, KPI dashboards, Kanban boards, and comments from Android Chrome. Built as an MCP data visualizer on top of <strong>Fiscal Ox's Sprint0</strong>.
-      </p>
-      <div class="actions">
-        <a class="btn-accent" href="https://github.com/Deady007/sprint0-mobile" target="_blank" rel="noopener noreferrer">VIEW SOURCE ON GITHUB &rarr;</a>
-        <a class="link" href="https://app.sprint0.dev/" target="_blank" rel="noopener noreferrer">ORIGINAL SPRINT0 (FISCAL OX)</a>
-      </div>
-    </section>
-
-    <section id="screens" class="section">
-      <p class="eyebrow">01 / LIVE MOBILE SCREENS (390&times;844)</p>
-      <div class="shots-grid">
-        <figure class="shot">
-          <img src="screenshots/focus.png" alt="Sprint0 Mobile Focus screen showing stories waiting for review and AI approval pills" loading="lazy">
-          <figcaption><strong>Focus &amp; Triage</strong> &mdash; Waiting-on-you queue, AI approval badges, and overdue alerts.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="screenshots/dashboard.png" alt="Sprint0 Mobile Dashboard showing completion ring, Success KPI, and status pipeline" loading="lazy">
-          <figcaption><strong>KPI Dashboard</strong> &mdash; Completion ring, Success KPI grade, and pipeline breakdown.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="screenshots/board.png" alt="Sprint0 Mobile Kanban board columns" loading="lazy">
-          <figcaption><strong>Mobile Board</strong> &mdash; Swipe-friendly status columns and quick status updates.</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="screenshots/stories.png" alt="Sprint0 Mobile Stories search and filter view" loading="lazy">
-          <figcaption><strong>Stories Explorer</strong> &mdash; Instant search, project filters, and inline comments.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="features" class="section">
-      <p class="eyebrow">02 / ARCHITECTURE &amp; CAPABILITIES</p>
-      <div class="cols">
-        <div>
-          <h2>Built for speed on mobile networks.</h2>
-          <ul class="list">
-            <li><strong>OAuth 2.0 + PKCE Proxy:</strong> Zero-dependency Node.js (&ge;20) server handles Sprint0 OAuth tokens and CORS cleanly.</li>
-            <li><strong>MCP Efficiency Layer:</strong> Singleflight deduplication, short-lived TTL caching, bounded concurrency (&le;2), and automatic cache invalidation on writes.</li>
-            <li><strong>Installable PWA:</strong> Service worker caching + manifest for one-tap Android home-screen install via Cloudflare Tunnel.</li>
-            <li><strong>Automated E2E Tests:</strong> 11 passing Node + headless Chrome tests verifying 390&times;844 mobile behavior and MCP safety.</li>
-          </ul>
+    <!-- HERO: Text Left | Open Flow Summary Right -->
+    <section class="split hero-split">
+      <div class="col-text">
+        <p class="eyebrow">MOBILE MCP DATA VISUALIZER &bull; PWA FOR APP.SPRINT0.DEV</p>
+        <h1>Sprint0 in your pocket, powered by MCP.</h1>
+        <p class="lead">
+          A zero-dependency mobile UI built for Product Owners and testers to triage reviews, inspect KPIs, swipe Kanban columns, and post comments from Android Chrome &mdash; built on top of <strong>Fiscal Ox's Sprint0</strong>.
+        </p>
+        <div class="actions">
+          <a class="btn-accent" href="#focus">EXPLORE FEATURES &darr;</a>
+          <a href="https://github.com/Deady007/sprint0-mobile" target="_blank" rel="noopener noreferrer">GITHUB REPO</a>
+          <a href="https://deady007.github.io/">MAIN PORTFOLIO</a>
         </div>
-        <div class="stack-box">
-          <span class="stamp">ZERO_DEPS_NODE</span>
+      </div>
+
+      <div class="col-art">
+        <div class="open-object">
+          <div class="stage-top">
+            <span class="rubber-stamp">PWA &bull; NODE &ge; 20</span>
+            <span class="mono-id">11/11 TESTS PASSING</span>
+          </div>
+          <p class="hero-quote">
+            Solves Sprint0 MCP browser CORS with a lightweight OAuth 2.0 + PKCE Node proxy and singleflight TTL cache.
+          </p>
           <div class="stickers">
-            <span>NODE.JS &ge; 20</span>
-            <span>MCP PROTOCOL</span>
-            <span>OAUTH 2.0 PKCE</span>
-            <span>PWA + SW.JS</span>
-            <span>CLOUDFLARE TUNNEL</span>
-            <span>11/11 TESTS PASSING</span>
+            <span class="tilt-l">FOCUS TRIAGE</span>
+            <span>KPI DASHBOARD</span>
+            <span class="tilt-r">KANBAN BOARD</span>
+            <span>STORY CREATE</span>
+            <span class="tilt-l">AI APPROVAL</span>
+            <span>OFFLINE SHELL</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="credits" class="section">
-      <p class="eyebrow">03 / CREDITS &amp; ATTRIBUTION</p>
-      <h2>Original Platform by Fiscal Ox</h2>
-      <p class="lead">
-        All credit for <strong>Sprint0</strong> (<a href="https://app.sprint0.dev/" target="_blank" rel="noopener noreferrer">app.sprint0.dev</a>), its data model, and its MCP server goes to <strong>Fiscal Ox</strong>. <code>sprint0-mobile</code> is solely a mobile MCP data visualizer and companion UI built by Viral Parmar.
-      </p>
+    <!-- 01: FOCUS & QUICK TRIAGE (Text Left | Screenshot Right) -->
+    <section id="focus" class="split">
+      <div class="col-text">
+        <p class="eyebrow">01 / FOCUS &amp; QUICK TRIAGE</p>
+        <h2>See what needs your sign-off right now.</h2>
+        <p class="sub">Zero clutter &mdash; built for fast mobile QA checks</p>
+        <ul class="list">
+          <li><strong>Review Queue Hero:</strong> Live count of stories waiting for your review, completion ratio, and overdue alerts.</li>
+          <li><strong>By Me / All In Review Toggle:</strong> Switch instantly between your own stories and the full team's review queue.</li>
+          <li><strong>AI Approval Badges:</strong> Clear <code>AI Waiting</code> and <code>AI Approved</code> pills right on each row.</li>
+          <li><strong>1-Tap Quick Triage Sheet:</strong> Change status, priority, due date, or add a comment without leaving the screen.</li>
+        </ul>
+      </div>
+      <div class="col-art phone-col">
+        <img class="phone-shot" src="screenshots/focus.png" alt="Sprint0 Mobile Focus and Quick Triage screen" loading="lazy">
+      </div>
+    </section>
+
+    <!-- 02: KPI DASHBOARD (Screenshot Left | Text Right) -->
+    <section id="dashboard" class="split split-reverse">
+      <div class="col-art phone-col">
+        <img class="phone-shot" src="screenshots/dashboard.png" alt="Sprint0 Mobile KPI Dashboard screen" loading="lazy">
+      </div>
+      <div class="col-text">
+        <p class="eyebrow">02 / KPI &amp; PIPELINE DASHBOARD</p>
+        <h2>Live sprint health at a glance.</h2>
+        <p class="sub">Computed directly from cached MCP data &mdash; zero extra boot calls</p>
+        <ul class="list">
+          <li><strong>Completion Ring &amp; Success KPI:</strong> Weighted score combining Done % (60%) and On-Time % (40%) with letter grade.</li>
+          <li><strong>Status Pipeline Mix:</strong> Visual breakdown across <code>Done</code>, <code>In Review</code>, <code>In Progress</code>, <code>To Do</code>, and <code>Backlog</code>.</li>
+          <li><strong>Type &amp; Priority Split:</strong> Live counts for Stories vs Bugs and <code>P1</code> / <code>P2</code> / <code>P3</code> priorities.</li>
+          <li><strong>Overdue &amp; Stale Risk Buckets:</strong> Highlights items late by <code>1&ndash;2d</code>, <code>3&ndash;6d</code>, and <code>7d+</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03: MOBILE KANBAN BOARD (Text Left | Screenshot Right) -->
+    <section id="board" class="split">
+      <div class="col-text">
+        <p class="eyebrow">03 / MOBILE KANBAN BOARD</p>
+        <h2>Swipe columns, update status, move on.</h2>
+        <p class="sub">Edge-to-edge horizontal scrolling tuned for thumb navigation</p>
+        <ul class="list">
+          <li><strong>Status Columns:</strong> Clean column layout for To Do, In Progress, In Review, and Done.</li>
+          <li><strong>Viewport-Edge Scroll Physics:</strong> Smooth horizontal column snapping with zero horizontal page overflow.</li>
+          <li><strong>Done Celebration &amp; Instant Sync:</strong> Moving a card updates Sprint0 via MCP, invalidates stale read caches, and triggers a clean vanish animation.</li>
+        </ul>
+      </div>
+      <div class="col-art phone-col">
+        <img class="phone-shot" src="screenshots/board.png" alt="Sprint0 Mobile Kanban Board screen" loading="lazy">
+      </div>
+    </section>
+
+    <!-- 04: STORIES EXPLORER & CREATE (Screenshot Left | Text Right) -->
+    <section id="stories" class="split split-reverse">
+      <div class="col-art phone-col">
+        <img class="phone-shot" src="screenshots/stories.png" alt="Sprint0 Mobile Stories Explorer screen" loading="lazy">
+      </div>
+      <div class="col-text">
+        <p class="eyebrow">04 / STORIES EXPLORER, FILTERS &amp; CREATE</p>
+        <h2>Search, filter, comment, and create stories.</h2>
+        <p class="sub">Full story detail &amp; bottom-sheet creation on mobile</p>
+        <ul class="list">
+          <li><strong>Instant Search &amp; Race-Safe Abort:</strong> Search by story key, title, or module with clean cancellation of older requests.</li>
+          <li><strong>Rich Filters &amp; Project Profiles:</strong> Filter by Type, Priority, Overdue, AI Approval, Reported by Me, or Assigned to Me, and switch project profiles cleanly.</li>
+          <li><strong>Bottom-Sheet Create &amp; Comments:</strong> Draft new Stories/Bugs via the floating <code>+</code> button or post comments directly from the detail sheet.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05: WORKFLOW & HOW IT WORKS (Text Left | Architecture Diagram Right) -->
+    <section id="workflow" class="split">
+      <div class="col-text">
+        <p class="eyebrow">05 / WORKFLOW &amp; HOW IT WORKS</p>
+        <h2>From Android Chrome to Sprint0 MCP.</h2>
+        <p class="sub">Zero-dependency Node.js (&ge;20) proxy + OAuth 2.0 PKCE</p>
+        <ol class="steps-list">
+          <li><strong>1. Install as PWA:</strong> Run <code>npm start</code> locally and expose HTTPS via <code>cloudflared tunnel</code>, then tap <em>Add to Home screen</em> in Android Chrome.</li>
+          <li><strong>2. Authenticate Safely:</strong> Browser signs in via Sprint0 <strong>OAuth 2.0 + PKCE</strong> (<code>sprint0:read</code>, <code>sprint0:write</code>); tokens stay in server-side session storage, never exposed to CORS errors.</li>
+          <li><strong>3. Smart MCP Caching:</strong> Parallel boot calls coalesce into 1 MCP initialize handshake; identical reads use singleflight + short TTL cache with concurrency capped at <code>&le; 2</code>.</li>
+          <li><strong>4. Safe Mutations:</strong> Status updates, story creation, and comments invalidate affected read caches immediately and never auto-retry mutating <code>503</code> errors.</li>
+        </ol>
+      </div>
+
+      <div class="col-art">
+        <div class="open-object">
+          <div class="stage-top">
+            <span class="rubber-stamp stamp-accent">DATA_FLOW</span>
+            <span class="mono-id">MCP PROXY</span>
+          </div>
+          <div class="flow-chain">
+            <div class="flow-step">
+              <strong>01. ANDROID CHROME PWA</strong>
+              <span>Service Worker shell + 390&times;844 mobile UI</span>
+            </div>
+            <div class="flow-arrow">&darr; HTTPS (Cloudflare Tunnel)</div>
+            <div class="flow-step flow-core">
+              <strong>02. NODE.JS PROXY (server.mjs)</strong>
+              <span>OAuth 2.0 PKCE &bull; Singleflight &bull; TTL Cache &bull; Concurrency &le; 2</span>
+            </div>
+            <div class="flow-arrow">&darr; JSON-RPC over Streamable HTTP</div>
+            <div class="flow-step">
+              <strong>03. FISCAL OX SPRINT0 MCP</strong>
+              <span>https://app.sprint0.dev/mcp (whoami, list_projects, list_stories, update_story, add_comment)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06: CREDITS & ATTRIBUTION -->
+    <section id="credits" class="split split-credits">
+      <div class="col-text">
+        <p class="eyebrow">06 / CREDITS &amp; ATTRIBUTION</p>
+        <h2>Original Sprint0 by Fiscal Ox.</h2>
+        <p class="lead">
+          All credit for <strong>Sprint0</strong> (<a href="https://app.sprint0.dev/" target="_blank" rel="noopener noreferrer">app.sprint0.dev</a>), its product architecture, and its MCP server belongs to <strong>Fiscal Ox</strong>.
+        </p>
+        <p class="sub">
+          <code>sprint0-mobile</code> is a companion mobile MCP data visualizer and PWA interface built by <strong>Viral Parmar</strong> to make Sprint0 faster to check and triage from a phone.
+        </p>
+        <div class="actions">
+          <a class="btn-accent" href="https://github.com/Deady007/sprint0-mobile" target="_blank" rel="noopener noreferrer">VIEW SOURCE ON GITHUB &rarr;</a>
+          <a href="https://app.sprint0.dev/" target="_blank" rel="noopener noreferrer">VISIT APP.SPRINT0.DEV</a>
+          <a href="https://deady007.github.io/">BACK TO PORTFOLIO</a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer class="wrap footer">
     <span>Built by <a href="https://deady007.github.io/">Viral Parmar</a></span>
-    <span>Credits: Fiscal Ox (Sprint0)</span>
+    <span>Credits: Fiscal Ox (app.sprint0.dev)</span>
   </footer>
 </body>
 </html>
