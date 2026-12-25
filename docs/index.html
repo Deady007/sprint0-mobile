@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Sprint0 Mobile — MCP Data Visualizer & PWA</title>
+  <meta name="description" content="Mobile-first MCP data visualizer and PWA for app.sprint0.dev. Built with zero-dependency Node.js, OAuth 2.0 PKCE, and an offline-capable mobile UI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <a class="brand" href="#top">SPRINT0_MOBILE</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#screens">SCREENSHOTS</a>
+        <a href="#features">FEATURES</a>
+        <a href="#credits">CREDITS</a>
+        <a href="https://github.com/Deady007/sprint0-mobile" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        <a href="https://deady007.github.io/">PORTFOLIO</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">MOBILE MCP DATA VISUALIZER &bull; PWA FOR APP.SPRINT0.DEV</p>
+      <h1>Sprint0 in your pocket, powered by MCP.</h1>
+      <p class="lead">
+        A fast, zero-dependency mobile UI for checking story reviews, KPI dashboards, Kanban boards, and comments from Android Chrome. Built as an MCP data visualizer on top of <strong>Fiscal Ox's Sprint0</strong>.
+      </p>
+      <div class="actions">
+        <a class="btn-accent" href="https://github.com/Deady007/sprint0-mobile" target="_blank" rel="noopener noreferrer">VIEW SOURCE ON GITHUB &rarr;</a>
+        <a class="link" href="https://app.sprint0.dev/" target="_blank" rel="noopener noreferrer">ORIGINAL SPRINT0 (FISCAL OX)</a>
+      </div>
+    </section>
+
+    <section id="screens" class="section">
+      <p class="eyebrow">01 / LIVE MOBILE SCREENS (390&times;844)</p>
+      <div class="shots-grid">
+        <figure class="shot">
+          <img src="screenshots/focus.png" alt="Sprint0 Mobile Focus screen showing stories waiting for review and AI approval pills" loading="lazy">
+          <figcaption><strong>Focus &amp; Triage</strong> &mdash; Waiting-on-you queue, AI approval badges, and overdue alerts.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/dashboard.png" alt="Sprint0 Mobile Dashboard showing completion ring, Success KPI, and status pipeline" loading="lazy">
+          <figcaption><strong>KPI Dashboard</strong> &mdash; Completion ring, Success KPI grade, and pipeline breakdown.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/board.png" alt="Sprint0 Mobile Kanban board columns" loading="lazy">
+          <figcaption><strong>Mobile Board</strong> &mdash; Swipe-friendly status columns and quick status updates.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/stories.png" alt="Sprint0 Mobile Stories search and filter view" loading="lazy">
+          <figcaption><strong>Stories Explorer</strong> &mdash; Instant search, project filters, and inline comments.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <p class="eyebrow">02 / ARCHITECTURE &amp; CAPABILITIES</p>
+      <div class="cols">
+        <div>
+          <h2>Built for speed on mobile networks.</h2>
+          <ul class="list">
+            <li><strong>OAuth 2.0 + PKCE Proxy:</strong> Zero-dependency Node.js (&ge;20) server handles Sprint0 OAuth tokens and CORS cleanly.</li>
+            <li><strong>MCP Efficiency Layer:</strong> Singleflight deduplication, short-lived TTL caching, bounded concurrency (&le;2), and automatic cache invalidation on writes.</li>
+            <li><strong>Installable PWA:</strong> Service worker caching + manifest for one-tap Android home-screen install via Cloudflare Tunnel.</li>
+            <li><strong>Automated E2E Tests:</strong> 11 passing Node + headless Chrome tests verifying 390&times;844 mobile behavior and MCP safety.</li>
+          </ul>
+        </div>
+        <div class="stack-box">
+          <span class="stamp">ZERO_DEPS_NODE</span>
+          <div class="stickers">
+            <span>NODE.JS &ge; 20</span>
+            <span>MCP PROTOCOL</span>
+            <span>OAUTH 2.0 PKCE</span>
+            <span>PWA + SW.JS</span>
+            <span>CLOUDFLARE TUNNEL</span>
+            <span>11/11 TESTS PASSING</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="credits" class="section">
+      <p class="eyebrow">03 / CREDITS &amp; ATTRIBUTION</p>
+      <h2>Original Platform by Fiscal Ox</h2>
+      <p class="lead">
+        All credit for <strong>Sprint0</strong> (<a href="https://app.sprint0.dev/" target="_blank" rel="noopener noreferrer">app.sprint0.dev</a>), its data model, and its MCP server goes to <strong>Fiscal Ox</strong>. <code>sprint0-mobile</code> is solely a mobile MCP data visualizer and companion UI built by Viral Parmar.
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Built by <a href="https://deady007.github.io/">Viral Parmar</a></span>
+    <span>Credits: Fiscal Ox (Sprint0)</span>
+  </footer>
+</body>
+</html>

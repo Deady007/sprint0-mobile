@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGrad" cx="28%" cy="22%" r="86%">
+      <stop offset="0%" stop-color="#191b24" />
+      <stop offset="58%" stop-color="#0f1016" />
+      <stop offset="100%" stop-color="#090a0d" />
+    </radialGradient>
+    <radialGradient id="coralGlow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#ff5a36" stop-opacity="0.34" />
+      <stop offset="65%" stop-color="#ff5a36" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#ff5a36" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ticketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff744d" />
+      <stop offset="48%" stop-color="#ff5a36" />
+      <stop offset="100%" stop-color="#e33e1c" />
+    </linearGradient>
+    <linearGradient id="backCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2d3a" />
+      <stop offset="100%" stop-color="#181a22" />
+    </linearGradient>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000000" flood-opacity="0.52" />
+    </filter>
+    <filter id="markShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#7c1d09" flood-opacity="0.35" />
+    </filter>
+    <mask id="ticketNotches">
+      <rect x="0" y="0" width="512" height="512" fill="#ffffff" />
+      <circle cx="116" cy="272" r="21" fill="#000000" />
+      <circle cx="396" cy="272" r="21" fill="#000000" />
+    </mask>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)" />
+       <rect x="17" y="17" width="478" height="478" rx="111" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2" />
+  <circle cx="256" cy="252" r="215" fill="url(#coralGlow)" />
+
+  <g transform="translate(15.4, 15.4) scale(0.94)">
+    <!-- Subtle back card giving stacked sprint-card depth -->
+    <rect x="140" y="92" width="232" height="92" rx="34" fill="url(#backCardGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="2" />
+
+    <!-- Signature Signal Coral Ticket Card with Cutout Notches -->
+    <g filter="url(#cardShadow)">
+      <rect x="116" y="128" width="280" height="276" rx="54" fill="url(#ticketGrad)" mask="url(#ticketNotches)" />
+      <rect x="118" y="130" width="276" height="272" rx="52" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" mask="url(#ticketNotches)" />
+    </g>
+
+    <!-- Subtle perforation line across ticket notches -->
+    <line x1="152" y1="272" x2="360" y2="272" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-dasharray="8 9" stroke-linecap="round" />
+
+    <!-- Bold Sprint Ring + Checkmark Seal cleanly above perforation -->
+    <g filter="url(#markShadow)">
+      <circle cx="256" cy="204" r="46" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-dasharray="224 38" transform="rotate(-35 256 204)" />
+      <path d="M234 205 L249 220 L282 186" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Bottom ticket stub motif (story bars cleanly below perforation) -->
+    <rect x="164" y="308" width="128" height="16" rx="8" fill="rgba(255,255,255,0.92)" />
+    <rect x="304" y="308" width="44" height="16" rx="8" fill="rgba(255,255,255,0.48)" />
+    <rect x="164" y="338" width="84" height="12" rx="6" fill="rgba(255,255,255,0.42)" />
+
+    <!-- Crisp Emerald Live Status Dot badge at top-right of ticket (clean single accent dot) -->
+    <circle cx="384" cy="140" r="24" fill="#0f1016" />
+    <circle cx="384" cy="140" r="14" fill="#10b981" />
+  </g>
+</svg>

@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a0a0c" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Sprint 0</title>
+    <link rel="manifest" href="/manifest.webmanifest?v=22" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg?v=22" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-v2-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-v2-192.png" />
+    <link rel="stylesheet" href="/styles.css?v=22" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Visible Boot Fallback -->
+      <div id="boot-loader" class="boot-fallback">
+        <div class="boot-dot"></div>
+        <span>Loading Sprint 0...</span>
+      </div>
+
+      <!-- Sign In -->
+      <section id="login-view" class="view hidden">
+        <div class="login-card">
+          <div class="sticker-badge">SPRINT 0 · MOBILE</div>
+          <h1>Delivery on the move</h1>
+          <p class="muted">Check story status, swipe to mark done, and reply right from your phone.</p>
+          <p id="auth-error" class="error-banner hidden"></p>
+          <a href="/auth/login" class="btn-primary btn-full pressable">Sign in with Sprint 0 →</a>
+        </div>
+      </section>
+
+      <!-- Main App Shell -->
+      <div id="shell-view" class="shell hidden">
+        <!-- Pull-To-Refresh Indicator -->
+        <div id="ptr-indicator" class="ptr-indicator">
+          <div class="ptr-pill">
+            <svg viewBox="0 0 24 24" class="ptr-svg" id="ptr-svg">
+              <path d="M12 4v12m0 0l-4-4m4 4l4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="ptr-text">Pull to sync</span>
+          </div>
+        </div>
+
+        <!-- Sticky Topbar -->
+        <header class="topbar">
+          <div class="topbar-inner">
+            <div class="brand-cluster">
+              <button type="button" id="project-picker-btn" class="project-trigger pressable" aria-label="Select Project">
+                <span class="live-pulse"></span>
+                <span class="proj-trigger-key" id="proj-trigger-key">ALL</span>
+                <span class="proj-trigger-name" id="proj-trigger-name">All Projects</span>
+                <svg viewBox="0 0 20 20" class="chev-ico" aria-hidden="true">
+                  <path d="M5.5 7.5L10 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="topbar-right">
+              <button id="global-refresh-btn" class="icon-btn pressable" aria-label="Sync">
+                <svg viewBox="0 0 24 24" class="svg-18" id="refresh-icon">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  <polyline points="21 3 21 9 15 9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Tab 1: Hero Triage Hub -->
+        <main id="page-home" class="tab-page active">
+          <!-- Ticket-Cutout Hero Card -->
+          <section class="hero-card" id="hero-card">
+            <div class="hero-cutout-corner" id="hero-sticker">
+              <!-- Bespoke crisp vector sticker -->
+              <svg viewBox="0 0 44 44" class="hero-sticker-svg" aria-hidden="true">
+                <circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+                <path d="M15 22.5l4.5 4.5 9.5-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="hero-eyebrow">
+              <span id="hero-eyebrow-label">READY FOR YOU</span>
+              <span class="hero-sync-dot">·</span>
+              <span id="hero-live-sync" class="hero-sync-tag">Live</span>
+              <span class="hero-scope-dots" id="hero-scope-dots" aria-hidden="true">
+                <button type="button" class="scope-dot active" data-scope-dot="mine" tabindex="-1" aria-label="Show waiting on you"></button>
+                <button type="button" class="scope-dot" data-scope-dot="all" tabindex="-1" aria-label="Show all in review"></button>
+              </span>
+            </div>
+            <div class="hero-main-row">
+              <span class="hero-count" id="hero-review-num">0</span>
+              <span class="hero-unit" id="hero-unit">stories waiting for review</span>
+            </div>
+
+            <div class="hero-progress-wrap">
+              <div class="hero-progress-track">
+                <div class="hero-progress-fill" id="hero-progress-fill" style="width:0%"></div>
+              </div>
+              <div class="hero-progress-meta">
+                <span id="hero-done-ratio">0 done</span>
+                <div class="hero-meta-pills">
+                  <button type="button" id="hero-ai-waiting-pill" class="hero-ai-pill hidden pressable">0 AI waiting</button>
+                  <span id="hero-overdue-pill" class="hero-alert hidden">0 overdue</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ticket-notch-l"></div>
+            <div class="ticket-notch-r"></div>
+
+            <!-- Bottom Quick Counters inside Hero Stub -->
+            <div class="hero-stub" id="kpi-grid">
+              <button class="stub-stat pressable" data-jump="In Review">
+                <strong id="kpi-review">0</strong>
+                <span>Review</span>
+              </button>
+              <button class="stub-stat pressable" data-jump="In Progress">
+                <strong id="kpi-progress">0</strong>
+                <span>Active</span>
+              </button>
+              <button class="stub-stat pressable" data-jump="overdue">
+                <strong class="text-danger" id="kpi-overdue">0</strong>
+                <span>Overdue</span>
+              </button>
+              <button class="stub-stat pressable" data-jump="Done">
+                <strong class="text-ok" id="kpi-done">0</strong>
+                <span>Done</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Ready to Review Action Strips (Swipe Right = Done, Swipe Left = Reply) -->
+          <section class="section-wrap" id="home-review-section">
+            <div class="focus-scope-bar">
+              <div
+                class="focus-scope-toggle"
+                id="focus-scope-toggle"
+                role="tablist"
+                aria-label="Toggle between your review queue and all In Review stories"
+              >
+                <div class="scope-glide" id="focus-scope-glide"></div>
+                <button type="button" class="scope-opt active" data-scope="mine" role="tab" aria-selected="true">
+                  <span>By me</span>
+                  <span class="scope-opt-cnt" id="scope-cnt-mine">0</span>
+                </button>
+                <button type="button" class="scope-opt" data-scope="all" role="tab" aria-selected="false">
+                  <span>All In Review</span>
+                  <span class="scope-opt-cnt" id="scope-cnt-all">0</span>
+                </button>
+              </div>
+            </div>
+            <div class="group-head">
+              <div class="head-with-hint">
+                <h2 id="focus-review-heading">Waiting on you</h2>
+                <span class="swipe-hint-tag">Swipe ⇄</span>
+              </div>
+              <button class="text-btn pressable" id="jump-in-review">View all →</button>
+            </div>
+            <div id="home-review-list" class="strip-list"></div>
+          </section>
+
+          <!-- Overdue Attention List -->
+          <section class="section-wrap" id="home-overdue-wrap">
+            <div class="group-head">
+              <h2>Overdue</h2>
+              <button class="text-btn pressable" id="jump-overdue">All →</button>
+            </div>
+            <div id="home-overdue-list" class="strip-list"></div>
+          </section>
+        </main>
+
+        <!-- Tab 2: Dashboard Analytics -->
+        <main id="page-dashboard" class="tab-page hidden">
+          <div id="dashboard-content" class="dash-wrap"></div>
+        </main>
+
+        <!-- Tab 3: Board with Gliding Pill Indicator -->
+        <main id="page-board" class="tab-page hidden">
+          <div class="glide-tabs-wrap">
+            <div class="glide-tabs" id="board-columns-nav">
+              <div class="glide-indicator" id="board-glide"></div>
+              <button class="g-tab active" data-col="In Review">Review <span class="g-cnt" data-cnt="In Review">0</span></button>
+              <button class="g-tab" data-col="In Progress">Active <span class="g-cnt" data-cnt="In Progress">0</span></button>
+              <button class="g-tab" data-col="To Do">To Do <span class="g-cnt" data-cnt="To Do">0</span></button>
+              <button class="g-tab" data-col="Backlog">Backlog <span class="g-cnt" data-cnt="Backlog">0</span></button>
+              <button class="g-tab" data-col="Done">Done <span class="g-cnt" data-cnt="Done">0</span></button>
+            </div>
+          </div>
+          <div id="board-list" class="strip-list"></div>
+        </main>
+
+        <!-- Tab 3: Search & Filter -->
+        <main id="page-stories" class="tab-page hidden">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" class="search-ico"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.9"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <input id="search-input" type="search" placeholder="Search ERP-107, title, module..." autocomplete="off" />
+          </div>
+
+          <div class="filter-bar" id="filter-chips">
+            <button class="f-chip active pressable" data-filter="open">Open</button>
+            <button class="f-chip pressable" data-filter="In Review">In Review</button>
+            <button class="f-chip pressable" data-filter="In Progress">In Progress</button>
+            <button class="f-chip pressable" data-filter="To Do">To Do</button>
+            <button class="f-chip pressable" data-filter="Backlog">Backlog</button>
+            <button class="f-chip pressable" data-filter="ai-waiting">AI Waiting</button>
+            <button class="f-chip pressable" data-filter="ai-approved">AI Approved</button>
+            <button class="f-chip pressable" data-filter="overdue">Overdue</button>
+            <button class="f-chip pressable" data-filter="mine-assigned">Assigned</button>
+            <button class="f-chip pressable" data-filter="Issue">Issues</button>
+            <button class="f-chip pressable" data-filter="Done">Done</button>
+          </div>
+
+          <div class="list-subbar">
+            <span id="feed-meta" class="muted-xs">—</span>
+            <div class="subbar-right">
+              <button type="button" id="mine-only-toggle" class="mine-toggle pressable">By me</button>
+              <button type="button" id="sort-picker-btn" class="sort-btn pressable" aria-label="Sort">
+                <span id="sort-picker-label">Sort: Latest</span>
+                <span class="muted-xs">▾</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="stories-list" class="strip-list"></div>
+        </main>
+
+        <!-- Tab 4: Me -->
+        <main id="page-profile" class="tab-page hidden">
+          <div class="me-card">
+            <div class="me-ava" id="profile-avatar">VP</div>
+            <div class="me-info">
+              <h2 id="profile-name">—</h2>
+              <p class="muted" id="profile-email">—</p>
+            </div>
+            <span class="sticker-badge-sm">PO</span>
+          </div>
+
+          <div class="hero-stub me-stats">
+            <div class="stub-stat">
+              <strong id="stat-reported">—</strong>
+              <span>Reported</span>
+            </div>
+            <div class="stub-stat">
+              <strong id="stat-assigned">—</strong>
+              <span>Assigned</span>
+            </div>
+            <div class="stub-stat">
+              <strong id="stat-review-me">—</strong>
+              <span>To Verify</span>
+            </div>
+          </div>
+
+          <section class="section-wrap">
+            <div class="group-head"><h2>Theme</h2></div>
+            <div class="seg-row" id="theme-picker">
+              <button class="seg-opt active pressable" data-theme="dark">Dark</button>
+              <button class="seg-opt pressable" data-theme="light">Light</button>
+            </div>
+          </section>
+
+          <section class="section-wrap" id="project-profiles-section">
+            <div class="group-head">
+              <h2>Project Profiles</h2>
+              <span class="muted-xs">Logo &amp; color</span>
+            </div>
+            <div id="project-profiles-list" class="proj-prof-list"></div>
+          </section>
+
+          <section class="section-wrap">
+            <div class="group-head"><h2>App</h2></div>
+            <div class="strip-list">
+              <button id="force-sync-btn" class="list-action pressable">
+                <span>Clear Cache & Reload</span>
+                <span class="muted">→</span>
+              </button>
+              <button id="logout-btn" class="list-action text-danger pressable">
+                <span>Sign Out</span>
+                <span>→</span>
+              </button>
+            </div>
+          </section>
+        </main>
+
+        <!-- Quick Create FAB -->
+        <button id="fab-create" class="fab pressable" aria-label="Create Story">+</button>
+
+        <!-- Bottom Nav with Gliding Active Pill -->
+        <nav class="bottom-nav" id="bottom-nav" aria-label="Navigation">
+          <div class="nav-pill" id="nav-glide"></div>
+          <button class="nav-item active" data-tab="home">
+            <svg viewBox="0 0 24 24" class="nav-svg"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+            <span>Focus</span>
+          </button>
+          <button class="nav-item" data-tab="dashboard">
+            <svg viewBox="0 0 24 24" class="nav-svg"><rect x="3" y="3" width="8" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13" y="3" width="8" height="5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="13" y="10" width="8" height="11" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="3" y="13" width="8" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+            <span>Dash</span>
+          </button>
+          <button class="nav-item" data-tab="board">
+            <svg viewBox="0 0 24 24" class="nav-svg"><rect x="3" y="4" width="5" height="16" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="10" y="4" width="5" height="11" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="17" y="4" width="4" height="14" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+            <span>Board</span>
+          </button>
+          <button class="nav-item" data-tab="stories">
+            <svg viewBox="0 0 24 24" class="nav-svg"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.9"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <span>Stories</span>
+          </button>
+          <button class="nav-item" data-tab="profile">
+            <svg viewBox="0 0 24 24" class="nav-svg"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 20a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <span>Me</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Draggable Story Detail Sheet -->
+      <section id="detail-view" class="detail-drawer hidden">
+        <div class="drawer-drag-zone" id="drawer-drag-zone">
+          <div class="sheet-handle"></div>
+          <header class="detail-topbar">
+            <button id="back-btn" class="icon-btn pressable" aria-label="Close">↓</button>
+            <div class="detail-mid">
+              <span id="detail-key" class="mono-key">—</span>
+              <span id="detail-ai-badge" class="ai-tag hidden"></span>
+            </div>
+            <button id="detail-refresh-btn" class="icon-btn pressable" aria-label="Reload">↻</button>
+          </header>
+        </div>
+
+        <div class="glide-tabs-wrap">
+          <div class="glide-tabs detail-subtabs" id="detail-subtabs">
+            <div class="glide-indicator" id="detail-glide"></div>
+            <button class="g-tab active" data-subtab="overview">Details</button>
+            <button class="g-tab" data-subtab="comments">Comments <span class="g-cnt" id="tab-comment-cnt">0</span></button>
+            <button class="g-tab" data-subtab="history">History <span class="g-cnt" id="tab-history-cnt">0</span></button>
+          </div>
+        </div>
+
+        <div id="detail-scroll" class="detail-scroll">
+          <div id="detail-content"></div>
+        </div>
+
+        <div id="composer-dock" class="composer-dock">
+          <div class="quick-replies" id="quick-replies">
+            <button type="button" class="qr-chip pressable" data-text="Tested and verified. Moving to Done.">Verified ✓</button>
+            <button type="button" class="qr-chip pressable" data-text="Please check this on erp.fiscalox.com.">Check live</button>
+            <button type="button" class="qr-chip pressable" data-text="Any update on this?">Status?</button>
+          </div>
+          <form id="comment-form" class="comment-composer">
+            <textarea id="comment-input" rows="1" placeholder="Write a comment..." required></textarea>
+            <button id="comment-submit" type="submit" class="send-btn pressable">Post</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Create Story / Issue Bottom Sheet -->
+      <div id="create-modal" class="sheet-backdrop hidden">
+        <div class="bottom-sheet" id="create-sheet">
+          <div class="sheet-drag-zone" id="create-drag-zone">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head">
+              <h3>New Issue / Story</h3>
+              <button id="close-create-btn" class="icon-btn-sm pressable">✕</button>
+            </div>
+          </div>
+          <form id="create-form" class="sheet-form">
+            <div class="seg-row" id="create-type-seg">
+              <button type="button" class="seg-opt active" data-type="Story">Story</button>
+              <button type="button" class="seg-opt" data-type="Issue">Issue</button>
+            </div>
+            <div class="form-row-2">
+              <div class="field">
+                <span>Project</span>
+                <button type="button" id="create-project-btn" class="field-select pressable">
+                  <span id="create-project-label">Select Project</span>
+                  <span class="muted-xs">▾</span>
+                </button>
+              </div>
+              <div class="field">
+                <span>Priority</span>
+                <button type="button" id="create-priority-btn" class="field-select pressable">
+                  <span id="create-priority-label">Medium</span>
+                  <span class="muted-xs">▾</span>
+                </button>
+              </div>
+            </div>
+            <label class="field">
+              <span>Title *</span>
+              <input id="create-title" type="text" placeholder="What happens & what should change?" required />
+            </label>
+            <div class="form-row-2">
+              <label class="field">
+                <span>Module</span>
+                <input id="create-module" type="text" placeholder="e.g. QC, Warehouse" />
+              </label>
+              <label class="field">
+                <span>Due Date</span>
+                <input id="create-due" type="date" />
+              </label>
+            </div>
+            <label class="field">
+              <span>Description</span>
+              <textarea id="create-desc" rows="4" placeholder="Short screen observations & rules..."></textarea>
+            </label>
+            <button id="create-submit" type="submit" class="btn-primary btn-full pressable">Create</button>
+          </form>
+        </div>
+      </div>
+      <!-- Quick Triage Bottom Sheet -->
+      <div id="triage-modal" class="sheet-backdrop hidden">
+        <div class="bottom-sheet triage-sheet" id="triage-sheet">
+          <div class="sheet-drag-zone" id="triage-drag-zone">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head">
+              <div class="triage-head-meta">
+                <div class="triage-key-row">
+                  <span id="triage-key" class="mono-key">—</span>
+                  <span id="triage-ai-badge" class="ai-tag hidden"></span>
+                </div>
+                <h3 id="triage-title" class="triage-title">—</h3>
+              </div>
+              <button type="button" id="close-triage-btn" class="icon-btn-sm pressable" aria-label="Close">✕</button>
+            </div>
+          </div>
+          <div class="triage-body">
+            <div class="triage-group">
+              <span class="triage-label">Status</span>
+              <div id="triage-status-list" class="triage-pills"></div>
+            </div>
+            <div class="triage-group">
+              <span class="triage-label">Priority</span>
+              <div id="triage-priority-list" class="triage-pills"></div>
+            </div>
+            <div class="triage-actions">
+              <button type="button" id="triage-reply-btn" class="triage-action-btn pressable">Reply</button>
+              <button type="button" id="triage-open-btn" class="triage-action-btn triage-action-primary pressable">Open details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Profile Customizer Sheet -->
+      <div id="proj-profile-modal" class="sheet-backdrop hidden">
+        <div class="bottom-sheet proj-prof-sheet" id="proj-profile-sheet">
+          <div class="sheet-drag-zone" id="proj-profile-drag-zone">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head">
+              <div class="triage-head-meta">
+                <span id="proj-prof-key" class="mono-key">—</span>
+                <h3 id="proj-prof-name" class="triage-title">—</h3>
+              </div>
+              <button type="button" id="close-proj-profile-btn" class="icon-btn-sm pressable" aria-label="Close">✕</button>
+            </div>
+          </div>
+          <div class="proj-prof-body">
+            <div id="proj-prof-preview" class="proj-prof-preview"></div>
+
+            <div class="triage-group">
+              <div class="proj-group-head">
+                <span class="triage-label">Profile color</span>
+                <span id="proj-prof-color-label" class="muted-xs">Auto</span>
+              </div>
+              <div id="proj-prof-colors" class="color-swatch-row"></div>
+            </div>
+
+            <div class="triage-group">
+              <div class="proj-group-head">
+                <span class="triage-label">Profile logo</span>
+                <span id="proj-prof-logo-label" class="muted-xs">Key code</span>
+              </div>
+              <div id="proj-prof-logos" class="logo-grid"></div>
+              <input id="proj-logo-file" type="file" accept="image/*" class="hidden" />
+            </div>
+
+            <div class="triage-actions">
+              <button type="button" id="proj-prof-reset-btn" class="triage-action-btn pressable">Reset</button>
+              <button type="button" id="proj-prof-done-btn" class="triage-action-btn triage-action-primary pressable">Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Option Picker Sheet (replaces native OS dropdowns) -->
+      <div id="picker-modal" class="sheet-backdrop picker-backdrop hidden">
+        <div class="bottom-sheet picker-sheet" id="picker-sheet">
+          <div class="sheet-drag-zone" id="picker-drag-zone">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head">
+              <h3 id="picker-title">Select</h3>
+              <button type="button" id="close-picker-btn" class="icon-btn-sm pressable">✕</button>
+            </div>
+          </div>
+          <div id="picker-search-wrap" class="picker-search-wrap hidden">
+            <input id="picker-search" type="search" placeholder="Filter options..." autocomplete="off" />
+          </div>
+          <div id="picker-list" class="picker-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script type="module" src="/app.js?v=22"></script>
+  </body>
+</html>
