@@ -164,7 +164,7 @@ function createMockMcpServer() {
       } else if (name === "list_projects") {
         data = {
           projects: [
-            { id: 10222, key: "ERP", name: "Axion ERP" },
+            { id: 10222, key: "ERP", name: "Pharma API ERP" },
             { id: 47, key: "PERP", name: "Pharma ERP" },
           ],
         };
